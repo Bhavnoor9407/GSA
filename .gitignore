@@ -1,0 +1,30 @@
+# Python cache & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# Submission tracking logs, generated certificates & backups
+**/submitted_*.csv
+Certificate/sent_certificates.csv
+Certificate/output/
+*backup*.csv
+people_survey.csv
+*.xlsx
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Generated and private files
+screenshots/
+__pycache__/
+node_modules/
+.env
+*.csv
+*.xlsx
+config.json
