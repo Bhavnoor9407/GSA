@@ -18,9 +18,9 @@
     "branch": "Technology",
     "state": "Punjab",
     "city": "Mohali",
-    "google_doc_link": "https://docs.google.com/document/d/1oQR4E4Mz4Zglll1PLu39ny43ZfM2BYQIvWn1Vz83k5E/edit?usp=sharing",
-    "nano_banana_link": "https://share.gemini.google/p0itvpdFBQVd",
-    "lyria_track_link": "https://share.gemini.google/6W0wyVBWsHAZ"
+    "google_doc_link": "https://gemini.google.com/",
+    "nano_banana_link": "https://gemini.google.com/",
+    "lyria_track_link": "https://gemini.google.com/"
   },
   "product_trial_pre": {
     "form_url": "https://producttrialsurvey.geministudentambassador.com/",
@@ -67,7 +67,7 @@
     ],
     "plan_2027_motto": "Dream Big. Plan Smart. Stay Consistent. Achieve More.",
     "plan_2027_description": "By the end of 2027, I want to become a more skilled, disciplined, and career-ready engineering student. My goal is to achieve a 9+ SGPA, solve at least 300 DSA problems, strengthen my AI/ML and full-stack development skills, build three industry-level projects, and secure a paid technical internship.\n\nFrom January to March, I will focus on academics and DSA fundamentals. From April to June, I will develop AI/ML and full-stack projects. From July to September, I will strengthen my portfolio, participate in hackathons, and apply for internships. From October to December, I will focus on advanced coding, mock interviews, communication skills, and placement preparation.\n\nI will use Google Gemini to create personalized study schedules, track monthly milestones, understand complex concepts, and improve my interview preparation. My ultimate goal is to turn my dreams into measurable achievements through consistency, continuous learning, and smart planning.",
-    "gemini_2027_chat_link": "https://share.gemini.google/vilS3VDSywDG",
+    "gemini_2027_chat_link": "https://gemini.google.com/",
     "nano_prompt": "Create a bold, colorful, modern 2027 vision board poster for an engineering student titled \"2027: Study & Build Mode\", featuring a clean desk with a coding laptop displaying AI/ML and full-stack projects, a 9+ SGPA academic badge, a 300 DSA milestone tracker, a hackathon trophy, a paid technical internship offer letter, a quarterly 2027 calendar, and prominent inspirational typography at the center reading \"Dream Big. Plan Smart. Stay Consistent. Achieve More.\" Vibrant blue, teal, and gold color palette, ultra-clean aesthetic, high resolution.",
     "follow_up_prompts": "Create a bold, colorful, modern 2027 vision board poster for an engineering student titled \"2027: Study & Build Mode\", featuring a clean desk with a coding laptop displaying AI/ML and full-stack projects, a 9+ SGPA academic badge, a 300 DSA milestone tracker, a hackathon trophy, a paid technical internship offer letter, a quarterly 2027 calendar, and prominent inspirational typography at the center reading \"Dream Big. Plan Smart. Stay Consistent. Achieve More.\" Vibrant blue, teal, and gold color palette, ultra-clean aesthetic, high resolution.",
     "lyria_prompt": "An upbeat, energetic motivational pop-electronic track, 25 seconds long, with driving synth beats, uplifting chords, and lyrics centered around the hook \"Dream Big, Plan Smart, Stay Consistent, Achieve More\" celebrating coding milestones, learning, and winning 2027.",
