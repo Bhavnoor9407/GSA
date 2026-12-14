@@ -27,4 +27,3 @@ node_modules/
 .env
 *.csv
 *.xlsx
-config.json

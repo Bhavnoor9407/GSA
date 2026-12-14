@@ -1,0 +1,126 @@
+{
+  "ambassador": {
+    "name": "Premjeet",
+    "email": "premjeetrajbhar2@gmail.com",
+    "gid": "73"
+  },
+  "run_settings": {
+    "start_from_person": 1,
+    "max_people": 0,
+    "headless": false,
+    "slow_mo_ms": 30,
+    "max_attempts": 3,
+    "page_timeout_ms": 90000
+  },
+  "product_understanding_pre": {
+    "form_url": "https://productunderstandingpre.geministudentambassador.com/",
+    "presentation_tool_options": [
+      "Google Slides",
+      "PowerPoint",
+      "Canva"
+    ],
+    "document_tool_options": [
+      "Google Docs",
+      "Microsoft Word",
+      "Google Docs"
+    ],
+    "email_app_options": [
+      "Gmail"
+    ],
+    "most_time_options": [
+      "Making a presentation",
+      "Writing an assignment or report",
+      "Writing an email to a professor or recruite"
+    ],
+    "first_draft_options": [
+      "Ask an AI chatbot and paste the answer in",
+      "Use a template",
+      "Start from scratch"
+    ],
+    "used_ai_in_workspace_options": [
+      "Tried it once or twice",
+      "Yes, regularly",
+      "Tried it once or twice"
+    ],
+    "features_used_before": [
+      "Help me create in Google Slides",
+      "Help me write in Gmail",
+      "Help me write in Google Docs"
+    ],
+    "confidence_rating": "5",
+    "perception_profiles": [
+      {
+        "AI Mode": "Very positive",
+        "Gemini": "Very positive",
+        "Claude": "Somewhat positive",
+        "Copilot": "Somewhat positive",
+        "Meta AI": "Somewhat negative",
+        "ChatGPT": "Very positive",
+        "Perplexity": "Somewhat positive"
+      },
+      {
+        "AI Mode": "Somewhat positive",
+        "Gemini": "Very positive",
+        "Claude": "Somewhat positive",
+        "Copilot": "Somewhat positive",
+        "Meta AI": "Somewhat negative",
+        "ChatGPT": "Very positive",
+        "Perplexity": "Very positive"
+      },
+      {
+        "AI Mode": "Very positive",
+        "Gemini": "Very positive",
+        "Claude": "Somewhat positive",
+        "Copilot": "Somewhat negative",
+        "Meta AI": "Very negative",
+        "ChatGPT": "Somewhat positive",
+        "Perplexity": "Somewhat positive"
+      }
+    ]
+  },
+  "product_understanding_post": {
+    "form_url": "https://productunderstandingpost.geministudentambassador.com/",
+    "learned_feature_options": [
+      "All of the above",
+      "Help me create in Google Slides",
+      "Help me write in Google Docs"
+    ],
+    "knew_before_options": [
+      "Yes, knew and used it",
+      "Yes, knew but never used it",
+      "Yes, knew and used it"
+    ],
+    "tried_real_topic": "Yes",
+    "demo_usefulness_profiles": [
+      {
+        "Slides: Help me create": "Very Useful",
+        "Gmail: Help me write": "Very Useful",
+        "Docs: Help me write": "Very Useful"
+      },
+      {
+        "Slides: Help me create": "Very Useful",
+        "Gmail: Help me write": "Useful",
+        "Docs: Help me write": "Very Useful"
+      },
+      {
+        "Slides: Help me create": "Useful",
+        "Gmail: Help me write": "Very Useful",
+        "Docs: Help me write": "Very Useful"
+      }
+    ],
+    "most_time_saved_options": [
+      "Making presentations in Slides",
+      "Writing documents in Docs",
+      "Writing emails in Gmail"
+    ],
+    "future_use_options": [
+      "Definitely",
+      "Definitely",
+      "Maybe"
+    ],
+    "preferred_workflow_options": [
+      "Use Gemini in Slides, Gmail or Docs"
+    ],
+    "confidence_rating": "5"
+  }
+}
