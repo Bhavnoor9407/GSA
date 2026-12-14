@@ -1,91 +1,86 @@
-# 🚀 Google Student Ambassador (GSA 2026-27) — Form & Certificate Automation Suite
+<div align="center">
 
-A clean, config-driven Playwright & Pillow automation suite for **Google Student Ambassador (GSA)** workflows — organized into three completely independent modules: **`Product-Trials/`**, **`product-understanding/`**, and **`Certificate/`**.
+# GSA 2026–27 | Automation Toolkit
 
-Each folder includes its own **`config.json`** (for Ambassador Name, GID, Email, fixed responses, or Certificate settings) and its own **CSV file** (for participant names and email addresses).
+**One toolkit. Three independent workflows.**
 
----
+A Python-based toolkit for managing Google Student Ambassador event workflows, participant data, and personalized certificates.
 
-## 📋 Quick Overview (CSV Locations & Run Commands)
+![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
+![Playwright](https://img.shields.io/badge/Playwright-Browser%20Automation-2EAD33)
+![Pillow](https://img.shields.io/badge/Pillow-Image%20Processing-blue)
+![CSV](https://img.shields.io/badge/Data-CSV-orange)
 
-| Module | Form / Task | CSV File Location | Config File | Run Command |
-| :--- | :--- | :--- | :--- | :--- |
-| **Product Trials** | **Pre-Survey** | `Product-Trials/producttrialsurvey/people.csv` | `Product-Trials/config.json` | `cd Product-Trials` → `python pre.py` |
-| **Product Trials** | **Participant Feedback** | `Product-Trials/producttrialfeedback/response.csv` | `Product-Trials/config.json` | `cd Product-Trials` → `python main.py` |
-| **Product Understanding** | **Pre-Survey** | `product-understanding/people.csv` | `product-understanding/config.json` | `cd product-understanding` → `python pre.py` |
-| **Product Understanding** | **Post-Survey** | `product-understanding/people.csv` | `product-understanding/config.json` | `cd product-understanding` → `python post.py` |
-| **Product Understanding** | **Both (Pre + Post Menu)** | `product-understanding/people.csv` | `product-understanding/config.json` | `cd product-understanding` → `python run_all.py` |
-| **Certificate** | **Generate & Email Certificates** | `Certificate/participants.csv` | `Certificate/config.json` | `cd Certificate` → `python send_certificates.py` |
+[Getting Started](#getting-started) · [Modules](#modules) · [Configuration](#configuration) · [Troubleshooting](#troubleshooting)
 
----
+</div>
 
-## 📁 Project Structure
+## Overview
+
+The toolkit separates GSA workflows into three modules, each with its own configuration and CSV input. It is designed to reduce repetitive administrative work and support authorized participant-data processing.
+
+| Module | Purpose | Entry points |
+| --- | --- | --- |
+| **Product Trials** | Pre-survey and participant feedback workflows | `pre.py`, `main.py` |
+| **Product Understanding** | Pre-survey and post-survey workflows | `pre.py`, `post.py`, `run_all.py` |
+| **Certificates** | Personalized certificate generation and email delivery | `send_certificates.py` |
+
+## Getting Started
+
+**Requirements:** Python 3.10+, pip, and Playwright Chromium.
+
+Clone the repository and install the dependencies:
+
+```bash
+git clone https://github.com/bhavnoor6116/GSA2026.git
+cd GSA2026
+python -m pip install -r requirements.txt
+python -m playwright install chromium
+```
+
+Before running a module, prepare its local `config.json` and CSV input. Keep credentials and participant data outside public version control.
+
+## Project Structure
 
 ```text
-GSA-2026-27/
+GSA2026/
 ├── Product-Trials/
-│   ├── config.json                  # Ambassador Name, GID, Email & fixed answers for Product Trials
-│   ├── pre.py                       # Shortcut runner for Pre-Survey
-│   ├── main.py                      # Shortcut runner for Feedback Form
+│   ├── config.json
+│   ├── pre.py
+│   ├── main.py
 │   ├── producttrialsurvey/
-│   │   ├── people.csv               # Place Pre-Survey participant names & emails here
-│   │   ├── pre.py                   # Pre-Survey automation script
-│   │   └── submitted_pre.csv        # Auto-generated log (prevents duplicate submissions)
+│   │   ├── pre.py
+│   │   └── people.csv
 │   └── producttrialfeedback/
-│       ├── response.csv             # Place Feedback participant details here
-│       ├── main.py                  # Feedback automation script
-│       └── submitted_feedback.csv   # Auto-generated log (prevents duplicate submissions)
+│       ├── main.py
+│       └── response.csv
 ├── product-understanding/
-│   ├── config.json                  # Ambassador Name, GID, Email & fixed answers for Understanding
-│   ├── people.csv                   # Place Understanding (Pre & Post) participant names & emails here
-│   ├── pre.py                       # Pre-Survey automation script
-│   ├── post.py                      # Post-Survey automation script
-│   ├── run_all.py                   # Interactive menu (1=Pre, 2=Post, 3=Both)
-│   ├── submitted_pre.csv            # Auto-generated log
-│   └── submitted_post.csv           # Auto-generated log
+│   ├── config.json
+│   ├── people.csv
+│   ├── pre.py
+│   ├── post.py
+│   └── run_all.py
 ├── Certificate/
-│   ├── certificate_template.jpg     # Certificate template image
-│   ├── config.json                  # Fixed Date, Signature, Gmail SMTP & layout settings
-│   ├── participants.csv             # Place Certificate recipient names & emails here
-│   ├── send_certificates.py         # Certificate generator & one-by-one email sender
-│   ├── output/                      # Auto-generated personalized PDF/PNG certificates
-│   └── sent_certificates.csv        # Auto-generated log (prevents duplicate emails)
-├── requirements.txt                 # Python dependencies (playwright, pillow)
-├── .gitignore
+│   ├── config.json
+│   ├── certificate_template.jpg
+│   ├── participants.csv
+│   └── send_certificates.py
+├── requirements.txt
 └── README.md
 ```
 
----
+The configuration and CSV files shown above are local inputs and may need to be created separately. Generated logs and output folders are not shown.
 
-## ⚙️ Step 0: Installation (First-Time Setup)
+## Configuration
 
-Make sure **Python 3.10+** is installed on your machine.
-
-```bash
-# 1. Clone the repository
-git clone https://github.com/bhavnoor6116/GSA-2026-27.git
-cd GSA-2026-27
-
-# 2. Install required packages
-pip install -r requirements.txt
-
-# 3. Install Playwright Chromium browser
-playwright install chromium
-```
-
----
-
-## 🧪 Part 1: Product Trials (`Product-Trials/`)
-
-### Step 1 — Configure `Product-Trials/config.json`
-Open **`Product-Trials/config.json`** and update your Ambassador details and fixed form values:
+The two survey modules use an `ambassador` section for identity details and a `run_settings` section for execution preferences. Example common settings:
 
 ```json
 {
   "ambassador": {
-    "name": "Bhavnoor Singh",
-    "email": "bhavnoor6116@gmail.com",
-    "gid": "6896"
+    "name": "Your Name",
+    "email": "you@example.com",
+    "gid": "YOUR_GID"
   },
   "run_settings": {
     "start_from_person": 1,
@@ -94,268 +89,217 @@ Open **`Product-Trials/config.json`** and update your Ambassador details and fix
     "slow_mo_ms": 30,
     "max_attempts": 3,
     "page_timeout_ms": 90000
-  },
-  "defaults": {
-    "college_name": "Amity University Mohali",
-    "year_of_study": "2nd year",
-    "branch": "Technology",
-    "state": "Punjab",
-    "city": "Mohali",
-    "game_idea_concept": "Vayu-Flow: Streets of Shor - cultural stealth action game.",
-    "gemini_chat_link": "https://gemini.google.com/",
-    "google_doc_link": "https://docs.google.com/",
-    "nano_banana_link": "https://gemini.google.com/"
   }
 }
 ```
-> **Note:** Setting `"max_people": 0` processes **all** rows in the CSV. Set a specific number (e.g., `50`) to limit submissions to the first 50 rows.
 
----
+Merge these sections into the relevant module's configuration, retaining its other required settings.
 
-### Step 2 — Where and How to Add CSV Files
+| Setting | Meaning |
+| --- | --- |
+| `start_from_person` | Starting participant position |
+| `max_people` | Maximum participants to process; `0` means all rows |
+| `headless` | Run Chromium without a visible window when `true` |
+| `slow_mo_ms` | Delay between browser operations, in milliseconds |
+| `max_attempts` | Maximum retry attempts |
+| `page_timeout_ms` | Page timeout, in milliseconds |
 
-#### A) Pre-Survey CSV (`Product-Trials/producttrialsurvey/people.csv`)
-Open **`Product-Trials/producttrialsurvey/people.csv`** and add participant names and emails in this format:
+## Modules
+
+### 01 · Product Trials
+
+**Directory:** `Product-Trials/`
+
+This module handles two separate workflows: product trial pre-survey and participant feedback.
+
+#### Prepare configuration
+
+Open `Product-Trials/config.json`. In addition to the common configuration sections, the `defaults` section contains the following fields:
+
+| Category | Configuration keys |
+| --- | --- |
+| Academic information | `college_name`, `year_of_study`, `branch` |
+| Location | `state`, `city` |
+| Game concept | `game_idea_concept` |
+| Supporting links | `gemini_chat_link`, `google_doc_link`, `nano_banana_link` |
+
+Defaults should only be used for genuinely shared, accurate information. Participant-specific ideas, links and feedback must reflect the participant's actual work and responses.
+
+#### Prepare input files
+
+**Pre-survey:** `Product-Trials/producttrialsurvey/people.csv`
 
 ```csv
 Full Name,Gmail
-Aarav Sharma,aarav.sharma@gmail.com
-Priya Verma,priya.verma@gmail.com
-Rahul Singh,rahul.singh@gmail.com
+Example Participant,participant@example.com
 ```
-*(A headerless 2-column format like `Aarav Sharma,aarav.sharma@gmail.com` is also supported automatically.)*
 
-#### B) Participant Feedback CSV (`Product-Trials/producttrialfeedback/response.csv`)
-Open **`Product-Trials/producttrialfeedback/response.csv`** and add your participant sheet using these column headers:
+The original workflow also supports a headerless two-column pre-survey CSV.
+
+**Feedback:** `Product-Trials/producttrialfeedback/response.csv`
+
+Required input layout (preserve the column names):
 
 ```csv
 Full Name,College/University Name,College Website,Year of study,Gmail,Phone Number,What is your Game Idea Concept,Share the link to your Gemini chat where you brainstormed your Dream Game,Google Document Link,Nano Banana Generation Link
-Aarav Sharma,Kanpur Institute of Technology,https://kit.ac.in/,2nd,aarav.sharma@gmail.com,9876543210,Vayu-Flow: Streets of Shor,https://gemini.google.com/app/...,https://docs.google.com/document/d/...,https://share.gemini.google/...
-Priya Verma,Kanpur Institute of Technology,https://kit.ac.in/,3rd,priya.verma@gmail.com,9876543211,Skyward Tether,https://gemini.google.com/app/...,https://docs.google.com/document/d/...,https://share.gemini.google/...
 ```
-> **Tip:** If any optional column (Phone, College, Year, Concept, or Links) is left blank, the script automatically fills it using the `defaults` section in `Product-Trials/config.json`.
 
----
+Use verified participant information in each row. Check the configuration for fallback values before processing missing fields.
 
-### Step 3 — Run Product Trials
+#### Run
 
-Open your terminal in the project root directory and run:
+From the repository root:
 
 ```bash
 cd Product-Trials
-
-# 1. Run Product Trial — Pre-Survey (reads producttrialsurvey/people.csv)
 python pre.py
-
-# 2. Run Product Trial — Participant Feedback (reads producttrialfeedback/response.csv)
 python main.py
 ```
 
-*(You can also navigate directly into `Product-Trials/producttrialsurvey` and run `python pre.py`, or `Product-Trials/producttrialfeedback` and run `python main.py`.)*
+The first command runs the pre-survey workflow; the second runs participant feedback. These scripts may also be run separately from their corresponding subdirectories.
 
----
+### 02 · Product Understanding
 
-## 📚 Part 2: Product Understanding (`product-understanding/`)
+**Directory:** `product-understanding/`
 
-Product Understanding consists of **2 forms** — **Pre-Survey** (`productunderstandingpre.geministudentambassador.com`) and **Post-Survey** (`productunderstandingpost.geministudentambassador.com`). Both forms share the **same `people.csv`** and the **same `config.json`**.
+Both pre-survey and post-survey workflows share `config.json` and `people.csv`.
 
-### Step 1 — Configure `product-understanding/config.json`
-Open **`product-understanding/config.json`** and update your Ambassador details and fixed Pre/Post survey answers:
+| Workflow | Form |
+| --- | --- |
+| Pre-survey | [Product Understanding Pre](https://productunderstandingpre.geministudentambassador.com/) |
+| Post-survey | [Product Understanding Post](https://productunderstandingpost.geministudentambassador.com/) |
 
-```json
-{
-  "ambassador": {
-    "name": "Bhavnoor Singh",
-    "email": "bhavnoor6116@gmail.com",
-    "gid": "6896"
-  },
-  "run_settings": {
-    "start_from_person": 1,
-    "max_people": 0,
-    "headless": false,
-    "slow_mo_ms": 30,
-    "max_attempts": 3,
-    "page_timeout_ms": 90000
-  },
-  "product_understanding_pre": {
-    "form_url": "https://productunderstandingpre.geministudentambassador.com/",
-    "exam_platforms": ["Google Gemini", "ChatGPT", "Google Search"],
-    "study_ai_tools": ["Google Gemini", "AI Mode", "ChatGPT"],
-    "frequency_options": ["Multiple times a day", "Daily"],
-    "confidence_rating": "5"
-  },
-  "product_understanding_post": {
-    "form_url": "https://productunderstandingpost.geministudentambassador.com/",
-    "know_feature_options": [
-      "Yes, knew and used it",
-      "Yes, knew but never used it",
-      "Yes, knew and used it"
-    ],
-    "useful_part_options": [
-      "All of the above",
-      "Interactive Learning",
-      "Diagnostic Quizzes"
-    ],
-    "useful_exam_options": ["Very useful", "Very useful", "Somewhat useful"],
-    "future_use_options": ["Definitely", "Definitely", "Maybe"],
-    "preferred_tool_for_notes": "Google Gemini",
-    "confidence_rating": "5"
-  }
-}
-```
-> **What gets auto-filled:**
-> - **Pre-Survey:** Full Name, Registered Gmail ID, Ambassador GID/Email, Exam Platforms, Study AI Tools, Usage Frequency, Confidence Rating (`5`), and the 7-tool Perception Matrix.
-> - **Post-Survey:** Name, Gmail ID, Ambassador GID/Email, Feature Awareness, Most Useful Part of Study Notebooks, Exam Usefulness, Future Use, Preferred AI Tool (`Google Gemini`), and Confidence Rating (`5`).
-> - Keep `"max_people": 0` to submit **all** participants in `people.csv`.
+#### Prepare configuration and participant input
 
----
+The configuration includes the common `ambassador` and `run_settings` sections, together with the `product_understanding_pre` and `product_understanding_post` sections.
 
-### Step 2 — Where and How to Add the CSV File (`product-understanding/people.csv`)
+The pre-survey covers exam platforms, AI study tools, usage frequency, confidence ratings and the perception matrix. The post-survey covers feature awareness, usefulness, future use, preferred tools and confidence ratings. These are participant responses, not administrative defaults; use the workflow only when the recorded answers are authentic and authorized.
 
-1. Open **`product-understanding/people.csv`** (this **single CSV file** is used for both Pre-Survey and Post-Survey).
-2. Add each participant's **Full Name** and **Gmail** in this format:
+Save the participant list at `product-understanding/people.csv`:
 
 ```csv
 Full Name,Gmail
-Aarav Sharma,aarav.sharma@gmail.com
-Priya Verma,priya.verma@gmail.com
-Rahul Singh,rahul.singh@gmail.com
+Example Participant,participant@example.com
 ```
-*(Important: Ensure there is at least one participant row below the `Full Name,Gmail` header, and close the file in Excel before running the script.)*
 
----
+#### Run
 
-### Step 3 — Run Product Understanding
-
-Open your terminal, navigate to `product-understanding`, and run:
+From the repository root:
 
 ```bash
 cd product-understanding
-
-# Option A: Run PRE-Survey only
-python pre.py
-
-# Option B: Run POST-Survey only
-python post.py
-
-# Option C: Interactive Menu (Recommended — run Pre, Post, or Both sequentially)
 python run_all.py
 ```
 
-When running `python run_all.py`, select from 3 options:
-- **`1`** → Run **PRE-Survey** only (logged to `submitted_pre.csv`)
-- **`2`** → Run **POST-Survey** only (logged to `submitted_post.csv`)
-- **`3`** → Run **BOTH** sequentially (completes PRE-Survey for all participants first, then automatically runs POST-Survey)
+| Menu option | Action |
+| --- | --- |
+| `1` | Pre-survey only |
+| `2` | Post-survey only |
+| `3` | Both workflows sequentially: pre-survey followed by post-survey |
 
-> **Logs:** Pre-Survey progress is saved in `product-understanding/submitted_pre.csv` and Post-Survey progress in `product-understanding/submitted_post.csv`. Delete or clear these files when starting a new batch or switching Ambassadors.
+Alternatively, run `python pre.py` or `python post.py` individually from this module's directory.
 
----
+### 03 · Certificate Studio
 
-## 🎓 Part 3: Certificate Generator & Email Automation (`Certificate/`)
+**Directory:** `Certificate/`
 
-This module automatically generates a **personalized certificate for every participant** (dynamic Name from CSV with **fixed Date and Signature** across all certificates) and **emails each participant their individual PDF/PNG certificate one by one**.
+Create personalized certificates using a shared template, event date and signature, with the participant name taken from the CSV. Certificates can be generated locally or sent individually by email.
 
-### Step 1 — Configure `Certificate/config.json`
-Open **`Certificate/config.json`** and update:
-- **`certificate.date`**: Fixed event date applied to all certificates (e.g., `"06 Dec 2026"`).
-- **`certificate.signature_text`**: Cursive script text signature (e.g., `"Bhavnoor Singh"`), **OR** place a PNG/JPG signature image inside `Certificate/` and set `"signature_image": "signature.png"`.
-- **`email.sender_email`**: Your Gmail address.
-- **`email.app_password`**: Your **16-character Google App Password**.
+#### Prepare configuration
 
-#### 🔑 How to Create a Gmail App Password (Takes 1 Minute):
-1. Open [Google Account Security](https://myaccount.google.com/security) and enable **2-Step Verification**.
-2. Go to [Google App Passwords](https://myaccount.google.com/apppasswords).
-3. Enter any app name (e.g., `Certificate Sender`) and click **Create**.
-4. Copy the generated **16-character password** and paste it into `"app_password"` inside `Certificate/config.json`.
-> ⚠️ **Security Warning:** Never commit or push your real `app_password` to a public GitHub repository!
+Update the following fields in `Certificate/config.json`:
 
----
+| Field | Purpose |
+| --- | --- |
+| `certificate.date` | Event date printed on certificates |
+| `certificate.signature_text` | Text-based signature |
+| `certificate.signature_image` | Optional path to a signature image, e.g. `signature.png` |
+| `email.sender_email` | Sender's Gmail address |
+| `email.app_password` | Google App Password for email delivery |
 
-### Step 2 — Where and How to Add the CSV File (`Certificate/participants.csv`)
+To enable Gmail delivery, turn on [2-Step Verification](https://myaccount.google.com/security), then create an app password in [Google App Passwords](https://myaccount.google.com/apppasswords), if available for your account. Store it only in your local configuration.
 
-Open **`Certificate/participants.csv`** and list all recipients' **Full Name** and **Gmail**:
+#### Prepare recipients
+
+Save eligible recipients in `Certificate/participants.csv`:
 
 ```csv
 Full Name,Gmail
-Aarav Sharma,aarav.sharma@gmail.com
-Priya Verma,priya.verma@gmail.com
-Rahul Singh,rahul.singh@gmail.com
+Example Participant,participant@example.com
 ```
-*(Each recipient strictly receives only their own personalized certificate in a dedicated email thread.)*
 
----
+#### Run
 
-### Step 3 — Run Certificate Automation
-
-Open your terminal, navigate to `Certificate`, and run:
+From the repository root:
 
 ```bash
 cd Certificate
-
-# Option A: Interactive Menu (Recommended)
 python send_certificates.py
-
-# Option B: Direct CLI Commands
-python send_certificates.py --preview "Aarav Sharma"   # 1. Generate a preview image/PDF in output/ to verify alignment
-python send_certificates.py --generate-only            # 2. Generate all PDF certificates locally without emailing
-python send_certificates.py --send                     # 3. Generate and email certificates one by one
-python send_certificates.py --reset-log                # 4. Clear sent_certificates.csv to start a fresh batch
 ```
 
-> **Auto-Resume:** Every successfully delivered email is logged in `Certificate/sent_certificates.csv`. If the script stops midway, re-running `--send` automatically skips recipients who have already received their certificate.
+The interactive menu is the standard entry point. Direct CLI commands are also available:
+
+| Command | Action |
+| --- | --- |
+| `python send_certificates.py --preview "Example Participant"` | Preview a personalized certificate |
+| `python send_certificates.py --generate-only` | Generate certificates locally without sending |
+| `python send_certificates.py --send` | Generate and email certificates individually |
+| `python send_certificates.py --reset-log` | Clear the delivery log for a new batch |
+
+> Preview a certificate and verify the recipient list before sending. Only issue certificates to eligible participants.
+
+## CSV Reference
+
+| Workflow | Input file |
+| --- | --- |
+| Product Trials — Pre-survey | `Product-Trials/producttrialsurvey/people.csv` |
+| Product Trials — Feedback | `Product-Trials/producttrialfeedback/response.csv` |
+| Product Understanding — Pre and Post | `product-understanding/people.csv` |
+| Certificates | `Certificate/participants.csv` |
+
+Export from Excel using **Save As → CSV UTF-8 (Comma delimited)** or from Google Sheets using **File → Download → Comma Separated Values (.csv)**. Ensure the CSV contains at least one participant row and close it in Excel before running the script.
+
+## Progress & Recovery
+
+The toolkit records successful processing in module-specific CSV logs:
+
+| Workflow | Progress log |
+| --- | --- |
+| Product Trial Pre-survey | `Product-Trials/producttrialsurvey/submitted_pre.csv` |
+| Product Trial Feedback | `Product-Trials/producttrialfeedback/submitted_feedback.csv` |
+| Product Understanding Pre | `product-understanding/submitted_pre.csv` |
+| Product Understanding Post | `product-understanding/submitted_post.csv` |
+| Certificate delivery | `Certificate/sent_certificates.csv` |
+
+To resume an interrupted run, retain its progress log and rerun the same command. Previously recorded successful entries are skipped according to the documented workflow. Archive logs before starting an independent new batch, and avoid duplicate submissions or emails.
+
+## Troubleshooting
+
+| Problem | Resolution |
+| --- | --- |
+| No valid name and email rows | Verify CSV headers and participant rows. |
+| File locked / `PermissionError` | Close the CSV in Excel or another program. |
+| Chromium does not launch | Run `python -m playwright install chromium`. |
+| Gmail credentials not configured | Verify the sender email and local app password. |
+| Browser window is not visible | Set `headless` to `false`. |
+| Need to resume from a specific row | Review `start_from_person` and the progress log. |
+
+## Security & Responsible Use
+
+- Do not publish real Gmail app passwords, private configuration files, participant CSV files, screenshots containing personal data, or submission logs.
+- Use only genuine participant responses, authorized form workflows and accurate certificate records. Follow the applicable GSA program guidelines and obtain permission before processing participant information.
+- Review the local `.gitignore` before pushing changes to GitHub.
+
+## Maintainer
+
+**Bhavnoor Singh**
+
+[GitHub](https://github.com/bhavnoor6116) · [LinkedIn](https://www.linkedin.com/in/bhavnoor-singh/) · [Email](mailto:bhavnoor6116@gmail.com)
 
 ---
 
-## 💡 Preparing CSV Files from Excel or Google Sheets
+<div align="center">
 
-1. **Google Sheets:** Go to `File` → `Download` → **Comma Separated Values (.csv)**.
-2. **Microsoft Excel:** Go to `File` → `Save As` → **CSV UTF-8 (Comma delimited) (*.csv)**.
-3. Rename the exported file and place it in the corresponding folder:
-   - Product Trial Pre-Survey → `Product-Trials/producttrialsurvey/people.csv`
-   - Product Trial Feedback → `Product-Trials/producttrialfeedback/response.csv`
-   - Product Understanding (Pre & Post) → `product-understanding/people.csv`
-   - Certificate Generator & Email Sender → `Certificate/participants.csv`
-4. **Important:** Close the CSV file in Microsoft Excel before running any script (Excel locks open CSV files).
+Built with Python for organized, responsible student event workflows.
 
----
-
-## 🔄 Auto-Resume & Starting a Fresh Batch
-
-- Every confirmed submission or sent certificate is recorded in its respective lockfile:
-  - `Product-Trials/producttrialsurvey/submitted_pre.csv`
-  - `Product-Trials/producttrialfeedback/submitted_feedback.csv`
-  - `product-understanding/submitted_pre.csv`
-  - `product-understanding/submitted_post.csv`
-  - `Certificate/sent_certificates.csv`
-- **Resuming after interruption:** Simply run the same command again — already processed emails are automatically skipped.
-- **Starting a new batch or Ambassador:** Delete or clear the lockfile in that folder, update `config.json` and the CSV file, and run again.
-
----
-
-## 🛟 Troubleshooting
-
-| Issue | Solution |
-| :--- | :--- |
-| `ValueError: No valid Name + Email rows found` | Ensure your CSV file contains participant rows beneath the header row. |
-| `PermissionError` / File locked | Close the CSV file in Microsoft Excel before running the Python script. |
-| Browser does not launch | Run `playwright install chromium` once in your terminal. |
-| `Gmail credentials not configured` | Add your 16-character Google App Password to `email.app_password` in `Certificate/config.json`. |
-| Run silently without opening browser UI | Set `"headless": true` inside the module's `config.json`. |
-| Resume from a specific row (e.g., row 25) | Set `"start_from_person": 25` inside `config.json`. |
-
----
-
-## 👨‍💻 Author & Support
-
-For any help, customization, or queries regarding this project, feel free to reach out:
-
-- **Author:** **Bhavnoor**
-- **Email:** [bhavnoor6116@gmail.com](mailto:bhavnoor6116@gmail.com)
-- **LinkedIn:** https://www.linkedin.com/in/bhavnoor-singh/
-- **Mobile / WhatsApp:** `+91- 9646764339` 
-
----
-
-## 📄 Disclaimer
-
-This project is built for educational and event-automation workflow assistance. Please use it responsibly in accordance with program guidelines.
+</div>
