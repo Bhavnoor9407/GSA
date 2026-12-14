@@ -63,7 +63,7 @@ Make sure **Python 3.10+** is installed on your machine.
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/premjeetcsesr/GSA-2026-27.git
+git clone https://github.com/bhavnoor6116/GSA-2026-27.git
 cd GSA-2026-27
 
 # 2. Install required packages
@@ -83,9 +83,9 @@ Open **`Product-Trials/config.json`** and update your Ambassador details and fix
 ```json
 {
   "ambassador": {
-    "name": "Premjeet",
-    "email": "premjeetrajbhar@gmail.com",
-    "gid": "73"
+    "name": "Bhavnoor Singh",
+    "email": "bhavnoor6116@gmail.com",
+    "gid": "6896"
   },
   "run_settings": {
     "start_from_person": 1,
@@ -96,11 +96,11 @@ Open **`Product-Trials/config.json`** and update your Ambassador details and fix
     "page_timeout_ms": 90000
   },
   "defaults": {
-    "college_name": "Kanpur Institute of Technology",
+    "college_name": "Amity University Mohali",
     "year_of_study": "2nd year",
     "branch": "Technology",
-    "state": "Uttar Pradesh",
-    "city": "Kanpur",
+    "state": "Punjab",
+    "city": "Mohali",
     "game_idea_concept": "Vayu-Flow: Streets of Shor - cultural stealth action game.",
     "gemini_chat_link": "https://gemini.google.com/",
     "google_doc_link": "https://docs.google.com/",
@@ -165,9 +165,9 @@ Open **`product-understanding/config.json`** and update your Ambassador details 
 ```json
 {
   "ambassador": {
-    "name": "Premjeet",
-    "email": "premjeetrajbhar2@gmail.com",
-    "gid": "733"
+    "name": "Bhavnoor Singh",
+    "email": "bhavnoor6116@gmail.com",
+    "gid": "6896"
   },
   "run_settings": {
     "start_from_person": 1,
@@ -258,7 +258,7 @@ This module automatically generates a **personalized certificate for every parti
 ### Step 1 — Configure `Certificate/config.json`
 Open **`Certificate/config.json`** and update:
 - **`certificate.date`**: Fixed event date applied to all certificates (e.g., `"06 Dec 2026"`).
-- **`certificate.signature_text`**: Cursive script text signature (e.g., `"Premjeet"`), **OR** place a PNG/JPG signature image inside `Certificate/` and set `"signature_image": "signature.png"`.
+- **`certificate.signature_text`**: Cursive script text signature (e.g., `"Bhavnoor Singh"`), **OR** place a PNG/JPG signature image inside `Certificate/` and set `"signature_image": "signature.png"`.
 - **`email.sender_email`**: Your Gmail address.
 - **`email.app_password`**: Your **16-character Google App Password**.
 
@@ -349,10 +349,10 @@ python send_certificates.py --reset-log                # 4. Clear sent_certifica
 
 For any help, customization, or queries regarding this project, feel free to reach out:
 
-- **Author:** **Premjeet**
-- **Email:** [premjeetrajbhar2@gmail.com](mailto:premjeetrajbhar2@gmail.com)
-- **LinkedIn:** https://www.linkedin.com/in/premjeet-37804a2a9/
-- **Mobile / WhatsApp:** `+91- 9696951499` 
+- **Author:** **Bhavnoor**
+- **Email:** [bhavnoor6116@gmail.com](mailto:bhavnoor6116@gmail.com)
+- **LinkedIn:** https://www.linkedin.com/in/bhavnoor-singh/
+- **Mobile / WhatsApp:** `+91- 9646764339` 
 
 ---
 
