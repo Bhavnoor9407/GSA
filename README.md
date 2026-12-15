@@ -32,8 +32,8 @@ The toolkit separates GSA workflows into three modules, each with its own config
 Clone the repository and install the dependencies:
 
 ```bash
-git clone https://github.com/bhavnoor6116/GSA2026.git
-cd GSA2026
+git clone https://github.com/bhavnoor6116/GSA.git
+cd GSA
 python -m pip install -r requirements.txt
 python -m playwright install chromium
 ```
@@ -43,7 +43,7 @@ Before running a module, prepare its local `config.json` and CSV input. Keep cre
 ## Project Structure
 
 ```text
-GSA2026/
+GSA/
 ├── Product-Trials/
 │   ├── config.json
 │   ├── pre.py
