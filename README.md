@@ -32,7 +32,7 @@ The toolkit separates GSA workflows into three modules, each with its own config
 Clone the repository and install the dependencies:
 
 ```bash
-git clone https://github.com/bhavnoor6116/GSA.git
+git clone https://github.com/bhavnoor9407/GSA.git
 cd GSA
 python -m pip install -r requirements.txt
 python -m playwright install chromium
@@ -294,7 +294,7 @@ To resume an interrupted run, retain its progress log and rerun the same command
 
 **Bhavnoor Singh**
 
-[GitHub](https://github.com/bhavnoor6116) · [LinkedIn](https://www.linkedin.com/in/bhavnoor-singh/) · [Email](mailto:bhavnoor6116@gmail.com)
+[GitHub](https://github.com/bhavnoor9407) · [LinkedIn](https://www.linkedin.com/in/bhavnoor-singh/) · [Email](mailto:bhavnoor6116@gmail.com)
 
 ---
 
