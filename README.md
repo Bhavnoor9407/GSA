@@ -33,7 +33,7 @@ Clone the repository and install the dependencies:
 
 ```bash
 git clone https://github.com/bhavnoor9407/GSA.git
-cd GSA-2026–27
+cd GSA
 python -m pip install -r requirements.txt
 python -m playwright install chromium
 ```
