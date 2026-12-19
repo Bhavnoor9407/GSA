@@ -1,8 +1,8 @@
 {
   "ambassador": {
-    "name": "A Tharun Thejas",
-    "email": "tharunthejash62@gmail.com",
-    "gid": "18020"
+    "name": "Bhavnoor Singh",
+    "email": "bhavnoor6116@gmail.com",
+    "gid": "6896"
   },
   "run_settings": {
     "start_from_person": 1,
@@ -13,11 +13,11 @@
     "page_timeout_ms": 90000
   },
   "defaults": {
-    "college_name": "Delhi University",
+    "college_name": "Amity University",
     "year_of_study": "2nd year",
     "branch": "Technology",
-    "state": "Delhi",
-    "city": "delhi",
+    "state": "Punjab",
+    "city": "Mohali",
     "google_doc_link": "https://gemini.google.com/",
     "nano_banana_link": "https://gemini.google.com/",
     "lyria_track_link": "https://gemini.google.com/"
