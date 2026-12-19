@@ -16,6 +16,8 @@ BASE_DIR = Path(__file__).resolve().parent
 CONFIG_FILE = BASE_DIR / "config.json"
 DEFAULT_CSV_FILE = BASE_DIR / "people.csv"
 LOCK_FILE = BASE_DIR / "submitted_pre.csv"
+SCREENSHOT_DIR = BASE_DIR / "screenshots" / "PRE"
+SCREENSHOT_DIR.mkdir(parents=True, exist_ok=True)
 
 # December Pre-Survey exact radio choice IDs
 PRESENTATION_TOOL_IDS = {
@@ -69,8 +71,31 @@ MATRIX_COLS = [
     "don't know / have not used",
 ]
 
+def take_screenshot(page, index, name, status):
+    try:
+        safe_name = "".join(
+            c if c.isalnum() else "_" for c in name
+        )[:80]
+
+        timestamp = datetime.now().strftime("%Y%m%d_%H%M%S_%f")
+
+        screenshot_path = SCREENSHOT_DIR / (
+            f"{index}_{safe_name}_{status}_{timestamp}.png"
+        )
+
+        page.screenshot(
+            path=str(screenshot_path),
+            full_page=True,
+            timeout=15000
+        )
+
+        print(f"📸 Screenshot saved: {screenshot_path}")
+
+    except Exception as ex:
+        print(f"⚠️ Screenshot failed: {ex}")
 
 def clean_str(val: object) -> str:
+
     return " ".join(str(val or "").strip().split())
 
 
@@ -365,10 +390,14 @@ def run_pre_survey(
                         page.wait_for_timeout(300)
 
                         fill_pre_form(page, name, email, index, cfg)
-
+                        
                         submit_btn = page.get_by_role("button", name="Submit", exact=False).first
                         submit_btn.scroll_into_view_if_needed()
                         page.wait_for_timeout(200)
+                        page.evaluate("window.scrollTo(0, 0)")
+                        page.wait_for_timeout(500)
+
+                        take_screenshot(page, index, name, "before")
                         submit_btn.click()
 
                         success = False
@@ -388,6 +417,7 @@ def run_pre_survey(
                             already_submitted.add(email)
                             print(f"   ✅ [{index}/{total}] CONFIRMED: {name} ({email})")
                             time.sleep(0.5)
+                            take_screenshot(page, index, name, "success")
                             break
                         else:
                             print(f"   ⚠️ Attempt {attempt}/{max_attempts}: Confirmation not received, retrying...")

@@ -350,7 +350,6 @@ def fill_person(page: Page, person: dict[str, str], index: int, config: dict) ->
     select_dropdown_by_id(
         page, "6af75020-b9d2-4c82-a47a-96f7709bab43", form_cfg.get("lyria_iterations", "1–2")
     )
-
     # 10. Perception Matrix (6x4)
     profiles = form_cfg.get("perception_profiles", [[0, 0, 1, 1, 2, 0], [0, 1, 1, 1, 3, 1], [0, 0, 0, 1, 2, 1]])
     profile = profiles[(index - 1) % len(profiles)]
