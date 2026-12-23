@@ -2,7 +2,7 @@
   "certificate": {
     "template_file": "certificate_template.jpg",
     "date": "06 Dec 2026",
-    "signature_text": "Premjeet",
+    "signature_text": "Bhavnoor Singh",
     "signature_image": "",
     "remove_signature_white_bg": true,
     "output_dir": "output",
